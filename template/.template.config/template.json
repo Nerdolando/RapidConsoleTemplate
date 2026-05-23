@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Nerdolando",
+  "classifications": [
+    "Console",
+    "ASP.NET Core",
+	".NET Core"
+  ],
+  "identity": "Nerdolando.RapidConsoleTemplate",
+  "name": "Nerdolando Rapid Console",
+  "description": "Creates an ASP.NET Core console application prepared for rapid development and ready to work with AI agents.",
+  "shortName": "rapidconsole",
+  "sourceName": "RapidConsole",
+  "defaultName": "ConsoleApp",
+  "symbols": {
+    "Framework": {
+      "type": "parameter",
+      "displayName": "Target framework",
+      "description": "The target framework for the project.",
+      "datatype": "choice",
+      "defaultValue": "net10.0",
+      "replaces": "net10.0",
+      "choices": [
+        {
+          "choice": "net9.0",
+          "description": ".NET 9.0"
+        },
+        {
+          "choice": "net10.0",
+          "description": ".NET 10.0"
+        }
+      ]
+    },
+    "CodeRepositoryEngine": {
+      "type": "parameter",
+      "displayName": "Code repository engine",
+      "description": "The code repository engine to use for the generated project.",
+      "datatype": "choice",
+      "defaultValue": "No repository",
+      "replaces": "__CodeRepositoryEngine__",
+      "choices": [
+        {
+          "choice": "No repository",
+          "description": "Do not configure a code repository."
+        },
+        {
+          "choice": "Azure DevOps",
+          "description": "Use an Azure DevOps repository."
+        },
+        {
+          "choice": "GitHub",
+          "description": "Use a GitHub repository."
+        }
+      ]
+    },
+    "CodeRepositoryProjectName": {
+      "type": "parameter",
+      "displayName": "Repository project name",
+      "description": "The code repository project name. Required when Azure DevOps is selected.",
+      "datatype": "string",
+      "defaultValue": "",
+      "isEnabled": "(CodeRepositoryEngine == \"Azure DevOps\")",
+      "isRequired": "(CodeRepositoryEngine == \"Azure DevOps\")",
+      "replaces": "__CodeRepositoryProjectName__"
+    },
+    "CodeRepositoryName": {
+      "type": "parameter",
+      "displayName": "Repository name",
+      "description": "The code repository name. Required when Azure DevOps or GitHub is selected.",
+      "datatype": "string",
+      "defaultValue": "",
+      "isEnabled": "(CodeRepositoryEngine != \"No repository\")",
+      "isRequired": "(CodeRepositoryEngine != \"No repository\")",
+      "replaces": "__CodeRepositoryName__"
+    }
+  },
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "condition": "(CodeRepositoryEngine == \"No repository\")",
+          "exclude": [
+            "docs/workflows/agent-work-item-workflow.md"
+          ]
+        }
+      ]
+    }
+  ],
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  }
+}
